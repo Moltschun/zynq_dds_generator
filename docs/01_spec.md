@@ -289,9 +289,9 @@ Acceptance items:
   (SR860 1% + attenuator/load tolerances).
 - D4. Sine 100 kHz: same checks as D3, including the 100 ns sync quantization
   effect on phase.
-- D5. Harmonics: Harmonic Detect N = 2..5 at 1 kHz and 100 kHz (with
-  N * f_ref < 500 kHz); measured values are recorded and compared with the
-  model. Only values above the SR860 distortion floor plus margin are interpreted
+- D5. Harmonics: Harmonic Detect N = 2..5 at 1 kHz and N = 2..4 at 100 kHz
+  (always N * f_ref < 500 kHz); measured values are recorded and compared with
+  the model. Only values above the SR860 distortion floor plus margin are interpreted
   as DDS/DAC harmonics.
 - D6. A measurement log records date, board revision, bitstream identifier,
   FTW, SR860 settings, measured values and any anomalies.
