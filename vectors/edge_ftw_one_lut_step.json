@@ -1,0 +1,13 @@
+{
+  "amplitude": 8191,
+  "checksum": "0xD0DECB16",
+  "checksum_algorithm": "crc32",
+  "description": "FTW = 1 << 20; advances the 4096-entry LUT index by one per sample.",
+  "f_clk_dac_hz": 10000000,
+  "ftw_initial": 1048576,
+  "latency_cycles": 1,
+  "length": 65536,
+  "name": "edge_ftw_one_lut_step",
+  "startup_cycles": 3,
+  "vector_file": "edge_ftw_one_lut_step.vec"
+}

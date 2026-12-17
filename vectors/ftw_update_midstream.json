@@ -1,0 +1,15 @@
+{
+  "amplitude": 8191,
+  "checksum": "0xC4908812",
+  "checksum_algorithm": "crc32",
+  "description": "1 kHz initial FTW, then update to 10 kHz mid-stream; phase stays continuous and the new FTW applies on the following enabled edge.",
+  "f_clk_dac_hz": 10000000,
+  "ftw_initial": 429497,
+  "ftw_update": 4294967,
+  "latency_cycles": 1,
+  "length": 65536,
+  "name": "ftw_update_midstream",
+  "startup_cycles": 3,
+  "update_cycle": 32768,
+  "vector_file": "ftw_update_midstream.vec"
+}

@@ -1,0 +1,11 @@
+{
+  "amplitude": 8191,
+  "checksum": "0xC72EC359",
+  "checksum_algorithm": "crc32",
+  "dac_max": 16383,
+  "data_width": 14,
+  "depth": 4096,
+  "midscale": 8192,
+  "name": "sine_lut_4096x14",
+  "phase_width": 12
+}

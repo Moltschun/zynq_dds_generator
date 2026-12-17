@@ -1,0 +1,13 @@
+{
+  "amplitude": 8191,
+  "checksum": "0x3D56F22C",
+  "checksum_algorithm": "crc32",
+  "description": "Fixed 100 kHz sine, reset/config startup, then enabled free run.",
+  "f_clk_dac_hz": 10000000,
+  "ftw_initial": 42949673,
+  "latency_cycles": 1,
+  "length": 65536,
+  "name": "sine_100khz",
+  "startup_cycles": 3,
+  "vector_file": "sine_100khz.vec"
+}

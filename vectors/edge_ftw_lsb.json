@@ -1,0 +1,13 @@
+{
+  "amplitude": 8191,
+  "checksum": "0xBAB99CE9",
+  "checksum_algorithm": "crc32",
+  "description": "Lowest nonzero FTW (1 LSB); checks accumulator and phase truncation edge.",
+  "f_clk_dac_hz": 10000000,
+  "ftw_initial": 1,
+  "latency_cycles": 1,
+  "length": 65536,
+  "name": "edge_ftw_lsb",
+  "startup_cycles": 3,
+  "vector_file": "edge_ftw_lsb.vec"
+}
