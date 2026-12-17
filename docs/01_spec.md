@@ -1,6 +1,6 @@
 # Milestone 1 Specification — Fixed-Point DDS Generator (Smart ZYNQ SP2 + AD9744)
 
-Status: Draft for review
+Status: In progress — fixed-point model, golden vectors and NCO core RTL verified
 Scope: Milestone 1 (M1) only
 
 ## 1. Purpose
@@ -61,7 +61,7 @@ clk_50 (50 MHz, pin M19)
    |
    +--> MMCM --> clk_dac (10 MHz) --+--> control registers / VIO (same domain)
                                     |
-                                    +--> dds_core
+                                    +--> nco
                                     |      phase_acc[31:0] -> phase[31:20]
                                     |      -> LUT 4096 x 14 -> output reg
                                     |      -> sync reg
@@ -76,7 +76,7 @@ clk_50 (50 MHz, pin M19)
 
 All M1 logic, including the control registers/VIO, is clocked by `clk_dac`
 (10 MHz). This removes clock-domain-crossing logic from M1. Vendor primitives
-(MMCM, ODDR, VIO, ILA) live only in top-level/wrapper modules; `dds_core` and
+(MMCM, ODDR, VIO, ILA) live only in top-level/wrapper modules; `nco` and
 its testbench remain portable.
 
 ## 5. DDS parameters
@@ -106,10 +106,10 @@ LUT contents are generated once by the Python model and are the single source of
 truth for both model and RTL (generated file/table checked into the repository).
 RTL must not recompute the table with different rounding.
 
-Output latency from an accepted phase step to `dac_data` must be fixed,
-deterministic, documented in the model and RTL, and verified by the testbench.
-`dac_data` is driven directly from a register (no combinational logic after the
-final register).
+Output latency from an accepted phase step to the `nco` output (`dac_out`, routed
+to top-level `dac_data`) must be fixed, deterministic, documented in the model
+and RTL, and verified by the testbench. `dac_out` is driven directly from a
+register (no combinational logic after the final register).
 
 ## 6. Control, reset, enable and FTW update
 
@@ -157,7 +157,8 @@ No AXI, interrupts or status registers are required in M1.
 
 - `sync` is a square wave with the same period as the sine output.
 - `sync` is generated in the `clk_dac` domain from the phase accumulator and is
-  registered in the same output stage as `dac_data` (same latency).
+  registered in the same output stage as `dac_out` (same latency as the core data
+  path).
 - Baseline definition: `sync` is high while `phase_acc[31] == 0` and low while
   `phase_acc[31] == 1`, so its rising edge coincides with the positive-going zero
   crossing sample of the sine (phase 0). The active polarity and exact cycle
@@ -204,13 +205,13 @@ M1 implementation requirements:
 
 ## 9. Debug/test output modes (top level)
 
-To support bring-up without changing `dds_core`, the top level provides a
+To support bring-up without changing `nco`, the top level provides a
 registered output mux:
 
 | `test_mode` | Output data | Sync |
 |---|---|---|
-| 0 | Sine from `dds_core` | From `dds_core` |
-| 1 | Sawtooth: `phase_acc[31:18]` | From `dds_core` |
+| 0 | Sine from `nco` | From `nco` |
+| 1 | Sawtooth: `phase_acc[31:18]` | From `nco` |
 | 2 | Static code: `static_code[13:0]` | 0 |
 | 3 | Reserved (drive midscale) | 0 |
 
@@ -236,15 +237,15 @@ debug mux is a bring-up aid, not a parameterized waveform generator.
 
 ### B. RTL and testbench
 
-- B1. `dds_core` matches golden vectors bit-exactly (0 mismatches) for at least
+- B1. `nco` matches golden vectors bit-exactly (0 mismatches) for at least
   65536 samples per vector, including the FTW-update sequence.
 - B2. Reset, enable and FTW-update semantics from Section 6 are covered by
   self-checking tests.
 - B3. `sync` period/duty/phase relation from Section 7 is verified by the
   testbench.
-- B4. Testbench runs with a documented single command using available
-  simulators (Icarus Verilog and/or Verilator); Verilator lint is clean or has
-  explicitly justified waivers; the core testbench uses no vendor primitives.
+- B4. Testbench runs with documented commands using available simulators
+  (Icarus Verilog and/or Verilator); Verilator lint is clean or has explicitly
+  justified waivers; the core testbench uses no vendor primitives.
 - B5. No inferred latches; after reset, outputs contain no unknown (`X`) values
   in simulation.
 
