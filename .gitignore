@@ -1,0 +1,33 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Simulation / build
+build/
+*.vcd
+*.fst
+*.ghw
+*.lxt2
+*.vvp
+sim_build/
+obj_dir/
+xsim.dir/
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+*.bit
+*.ltx
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
