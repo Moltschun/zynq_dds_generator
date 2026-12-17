@@ -71,6 +71,11 @@ Commands will be added as the model and testbench are implemented:
 
 ## Status
 
-Milestone 0 (repository skeleton and specification) is in progress. Pin
-assignments and the AD9744 module interface are not confirmed yet; see the
-Open questions and TODO section of `docs/01_spec.md`.
+Milestone 0 (repository skeleton and specification) is complete. Milestone 1
+(Python reference model) is in progress. Pin assignments and the AD9744 module
+interface are not confirmed yet; see the Open questions and TODO section of
+`docs/01_spec.md`.
+
+## License
+
+MIT License, see [LICENSE](LICENSE).
